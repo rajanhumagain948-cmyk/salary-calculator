@@ -9,8 +9,8 @@ jobs:
   backend:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
         with:
           python-version: "3.12"
           cache: pip
@@ -27,8 +27,8 @@ jobs:
       run:
         working-directory: frontend
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
         with:
           node-version: "22"
           cache: npm
@@ -37,6 +37,7 @@ jobs:
       - name: Lint (ESLint)
         run: npm run lint
       - name: Type check
-        run: npx tsc --noEmit
+        # LayoutProps などの型は Next.js が生成するため、先に typegen を実行する
+        run: npx next typegen && npx tsc --noEmit
       - name: Build
         run: npm run build
