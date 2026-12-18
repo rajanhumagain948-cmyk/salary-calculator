@@ -1,7 +1,7 @@
 from __future__ import annotations
 from models.leave_request import LeaveRequest
 from models.user import User
-from services.auth_service import hash_password, verify_password
+from services.auth_service import verify_password
 import csv
 import shutil
 from datetime import date
@@ -207,7 +207,7 @@ class SalaryApp(ttk.Frame):
             ttk.Combobox(form, textvariable=var, values=values, state="readonly", width=12).grid(row=7, column=col * 2, padx=4)
         ttk.Button(form, text="保存", command=self.save_employee).grid(row=8, column=0, pady=8, sticky="w")
         self.employee_tree = ttk.Treeview(self.employee_tab, columns=("id", "name", "type", "pay"), show="headings", height=8)
-        for key, label in zip(("id", "name", "type", "pay"), ("社員番号", "氏名", "雇用形態", "賃金形態")): self.employee_tree.heading(key, text=label)
+        for key, label in zip(("id", "name", "type", "pay"), ("社員番号", "氏名", "雇用形態", "賃金形態"), strict=False): self.employee_tree.heading(key, text=label)
         self.employee_tree.pack(fill="x", pady=8); self.employee_tree.bind("<<TreeviewSelect>>", lambda _: self.select_employee())
 
     def _attendance_ui(self) -> None:
@@ -226,7 +226,7 @@ class SalaryApp(ttk.Frame):
         ttk.Checkbutton(box, text="法定休日勤務", variable=self.holiday).grid(row=2, column=3)
         ttk.Button(box, text="勤務を追加・更新", command=self.add_record).grid(row=2, column=4); ttk.Button(box, text="選択を削除", command=self.delete_record).grid(row=2, column=5); ttk.Button(box, text="CSV入力", command=self.import_csv).grid(row=2, column=6); ttk.Button(box, text="CSV出力", command=self.export_csv).grid(row=2, column=7)
         self.record_tree = ttk.Treeview(self.attendance_tab, columns=("date", "start", "end", "break", "holiday"), show="headings", height=13)
-        for key, label in zip(("date", "start", "end", "break", "holiday"), ("日付", "開始", "終了", "休憩", "休日")): self.record_tree.heading(key, text=label)
+        for key, label in zip(("date", "start", "end", "break", "holiday"), ("日付", "開始", "終了", "休憩", "休日"), strict=False): self.record_tree.heading(key, text=label)
         self.record_tree.pack(fill="both", expand=True, pady=8); self.record_tree.bind("<<TreeviewSelect>>", lambda _: self.edit_record())
 
     def _payroll_ui(self) -> None:

@@ -19,6 +19,7 @@ class InsuranceResult:
     nursing: Decimal = Decimal("0")
     pension: Decimal = Decimal("0")
     employment: Decimal = Decimal("0")
+    child_support: Decimal = Decimal("0")
     health_enrolled: bool = False
     pension_enrolled: bool = False
     employment_enrolled: bool = False
@@ -32,6 +33,7 @@ class PayrollResult:
     deductions: dict[str, Decimal] = field(default_factory=dict)
     warnings: list[str] = field(default_factory=list)
     blocking_issues: list[str] = field(default_factory=list)
+    notes: list[str] = field(default_factory=list)
     finalized: bool = False
     company_name: str = ""
 
