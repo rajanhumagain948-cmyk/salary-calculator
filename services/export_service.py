@@ -1,7 +1,6 @@
 """Company-wide exports for a selected payroll month."""
 from __future__ import annotations
 import csv
-from decimal import Decimal
 from pathlib import Path
 from zipfile import ZIP_DEFLATED, ZipFile
 from models.employee import Employee

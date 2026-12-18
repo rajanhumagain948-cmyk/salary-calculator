@@ -1,5 +1,94 @@
 {
-  "source": "国税庁 令和8年分 源泉徴収税額表",
+  "source": "国税庁 令和8年分 源泉徴収税額表・月額表の甲欄を適用する給与等に対する税額の電算機計算の特例",
   "monthly_table_csv": "monthly_tax_table.csv",
-  "notes": "国税庁の月額表をCSV（lower,upper,category,dependents,tax）に整形して同ディレクトリへ保存してください。表未登録時は所得税を0円にし警告します。"
+  "notes": "monthly_tax_table.csv（lower,upper,category,dependents,tax）があれば月額表で計算します。無い場合、甲欄は電算機計算の特例で計算します。乙欄は月額表CSVが必要です。",
+  "computer_method": {
+    "employment_income_deduction": [
+      {
+        "upper": 158333,
+        "rate": 0,
+        "add": 54167
+      },
+      {
+        "upper": 299999,
+        "rate": 0.3,
+        "add": 6667
+      },
+      {
+        "upper": 549999,
+        "rate": 0.2,
+        "add": 36667
+      },
+      {
+        "upper": 708330,
+        "rate": 0.1,
+        "add": 91667
+      },
+      {
+        "upper": null,
+        "rate": 0,
+        "add": 162500
+      }
+    ],
+    "dependent_deduction_per_person": 31667,
+    "basic_deduction": [
+      {
+        "upper": 2120833,
+        "amount": 48334
+      },
+      {
+        "upper": 2162499,
+        "amount": 40000
+      },
+      {
+        "upper": 2204166,
+        "amount": 26667
+      },
+      {
+        "upper": 2245833,
+        "amount": 13334
+      },
+      {
+        "upper": null,
+        "amount": 0
+      }
+    ],
+    "tax_brackets": [
+      {
+        "upper": 162500,
+        "rate": 0.05105,
+        "minus": 0
+      },
+      {
+        "upper": 275000,
+        "rate": 0.1021,
+        "minus": 8296
+      },
+      {
+        "upper": 579166,
+        "rate": 0.2042,
+        "minus": 36374
+      },
+      {
+        "upper": 750000,
+        "rate": 0.23483,
+        "minus": 54113
+      },
+      {
+        "upper": 1500000,
+        "rate": 0.33693,
+        "minus": 130688
+      },
+      {
+        "upper": 3333333,
+        "rate": 0.4084,
+        "minus": 237893
+      },
+      {
+        "upper": null,
+        "rate": 0.45945,
+        "minus": 408061
+      }
+    ]
+  }
 }

@@ -1,19 +1,18 @@
 from __future__ import annotations
 from datetime import date
 from decimal import Decimal, ROUND_HALF_UP
-from pathlib import Path
 from models.allowance import Allowance
 from models.deduction import OtherDeduction
 from models.employee import Employee
 from models.employment import EmploymentTerms
-from models.payroll import PayrollResult
+from models.payroll import InsuranceResult, PayrollResult
 from models.transportation import Transportation
 from models.work_record import WorkRecord
 from services.allowance_service import validate_allowances
 from services.attendance_service import validate_work_record
-from services.insurance_service import calculate_insurance
+from services.insurance_service import calculate_insurance, eligible_for_social_insurance, pension_standard_from_health, standard_monthly_from_wage
 from services.overtime_service import classify_records
-from services.rule_service import load_rule
+from services.rule_service import ROOT as RULES_ROOT, load_rule
 from services.tax_service import calculate_income_tax
 
 def yen(value: Decimal) -> Decimal:
@@ -81,24 +80,53 @@ def calculate_payroll(employee: Employee, terms: EmploymentTerms, records: list[
     for allowance in allowances:
         result.payments[allowance.name] = result.payments.get(allowance.name, Decimal("0")) + yen(allowance.amount)
     result.payments["交通費"] = yen(transport.amount)
+    grade_rules = load_rule(year, "standard_remuneration")
     standard = employee.standard_monthly_remuneration
+    valid_grades = {Decimal(item["monthly"]) for item in grade_rules["health"]}
+    socially_insured = eligible_for_social_insurance(employee, insurance_rules)
     if standard <= 0:
-        standard = result.gross_pay
-        result.warnings.append("標準報酬月額が未登録のため、今月の総支給額を暫定使用しています。")
+        standard = standard_monthly_from_wage(result.gross_pay, grade_rules["health"])
+        if socially_insured:
+            result.warnings.append(
+                f"標準報酬月額が未登録のため、今月の総支給額から等級表で仮に {standard:,.0f}円 としました。"
+                "資格取得時・定時決定の標準報酬月額を従業員情報に登録してください。"
+            )
+    elif socially_insured and standard not in valid_grades:
+        corrected = standard_monthly_from_wage(standard, grade_rules["health"])
+        result.warnings.append(f"標準報酬月額 {standard:,.0f}円 は等級表にない金額のため、{corrected:,.0f}円 として計算しました。")
+        standard = corrected
+    pension_standard = pension_standard_from_health(standard, grade_rules["pension"])
     year_value, month_value = (int(part) for part in year_month.split("-"))
-    ins = calculate_insurance(employee, standard, insurance_rules, date(year_value, month_value, 1))
-    result.deductions.update({"健康保険": ins.health, "介護保険": ins.nursing, "厚生年金": ins.pension, "雇用保険": ins.employment})
-    taxable = result.gross_pay - sum((ins.health, ins.nursing, ins.pension, ins.employment), Decimal("0"))
+    if year_month < insurance_rules.get("health_rate_effective_from", "0000-00"):
+        result.warnings.append(
+            f"{year_month} は令和8年度の健康保険・介護保険料率の適用前（{insurance_rules['health_rate_effective_from']}分から）です。前年度の料率を確認してください。"
+        )
+    try:
+        ins = calculate_insurance(employee, standard, insurance_rules, date(year_value, month_value, 1),
+                                  wage_total=result.gross_pay, pension_standard=pension_standard)
+    except ValueError as error:
+        result.blocking_issues.append(str(error))
+        ins = InsuranceResult()
+    result.deductions.update({
+        "健康保険": ins.health, "介護保険": ins.nursing, "子ども・子育て支援金": ins.child_support,
+        "厚生年金": ins.pension, "雇用保険": ins.employment,
+    })
+    social_total = sum((ins.health, ins.nursing, ins.child_support, ins.pension, ins.employment), Decimal("0"))
+    taxable = result.gross_pay - social_total
     if not transport.taxable:
         taxable -= transport.amount
     taxable -= sum((item.amount for item in allowances if not item.taxable), Decimal("0"))
+    tax_rules = load_rule(year, "tax")
     try:
-        table = Path(__file__).resolve().parent.parent / "rules" / str(year) / "monthly_tax_table.csv"
-        result.deductions["所得税"] = calculate_income_tax(taxable, employee.dependents, employee.tax_category, table)
+        table = RULES_ROOT / str(year) / tax_rules.get("monthly_table_csv", "monthly_tax_table.csv")
+        tax, method = calculate_income_tax(taxable, employee.dependents, employee.tax_category, table,
+                                           tax_rules.get("computer_method"))
+        result.deductions["所得税"] = tax
+        result.notes.append(f"所得税は{method}で計算しました（社会保険料等控除後の課税対象額 {taxable:,.0f}円）。")
     except (FileNotFoundError, ValueError) as error:
         result.deductions["所得税"] = Decimal("0")
         result.warnings.append(f"所得税は未計算: {error}")
-        result.blocking_issues.append("国税庁の月額表CSVを登録し、所得税を計算してください。")
+        result.blocking_issues.append("所得税を計算できません。国税庁の月額表CSVを登録してください。")
     if employee.resident_tax_method == "特別徴収":
         result.deductions["住民税"] = yen(employee.resident_tax_monthly)
     for item in other_deductions:

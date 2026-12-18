@@ -1,0 +1,417 @@
+{
+ "source": "協会けんぽ・日本年金機構 保険料額表（令和2年9月分〜の等級区分）",
+ "health": [
+  {
+   "grade": 1,
+   "monthly": 58000,
+   "lower": 0
+  },
+  {
+   "grade": 2,
+   "monthly": 68000,
+   "lower": 63000
+  },
+  {
+   "grade": 3,
+   "monthly": 78000,
+   "lower": 73000
+  },
+  {
+   "grade": 4,
+   "monthly": 88000,
+   "lower": 83000
+  },
+  {
+   "grade": 5,
+   "monthly": 98000,
+   "lower": 93000
+  },
+  {
+   "grade": 6,
+   "monthly": 104000,
+   "lower": 101000
+  },
+  {
+   "grade": 7,
+   "monthly": 110000,
+   "lower": 107000
+  },
+  {
+   "grade": 8,
+   "monthly": 118000,
+   "lower": 114000
+  },
+  {
+   "grade": 9,
+   "monthly": 126000,
+   "lower": 122000
+  },
+  {
+   "grade": 10,
+   "monthly": 134000,
+   "lower": 130000
+  },
+  {
+   "grade": 11,
+   "monthly": 142000,
+   "lower": 138000
+  },
+  {
+   "grade": 12,
+   "monthly": 150000,
+   "lower": 146000
+  },
+  {
+   "grade": 13,
+   "monthly": 160000,
+   "lower": 155000
+  },
+  {
+   "grade": 14,
+   "monthly": 170000,
+   "lower": 165000
+  },
+  {
+   "grade": 15,
+   "monthly": 180000,
+   "lower": 175000
+  },
+  {
+   "grade": 16,
+   "monthly": 190000,
+   "lower": 185000
+  },
+  {
+   "grade": 17,
+   "monthly": 200000,
+   "lower": 195000
+  },
+  {
+   "grade": 18,
+   "monthly": 220000,
+   "lower": 210000
+  },
+  {
+   "grade": 19,
+   "monthly": 240000,
+   "lower": 230000
+  },
+  {
+   "grade": 20,
+   "monthly": 260000,
+   "lower": 250000
+  },
+  {
+   "grade": 21,
+   "monthly": 280000,
+   "lower": 270000
+  },
+  {
+   "grade": 22,
+   "monthly": 300000,
+   "lower": 290000
+  },
+  {
+   "grade": 23,
+   "monthly": 320000,
+   "lower": 310000
+  },
+  {
+   "grade": 24,
+   "monthly": 340000,
+   "lower": 330000
+  },
+  {
+   "grade": 25,
+   "monthly": 360000,
+   "lower": 350000
+  },
+  {
+   "grade": 26,
+   "monthly": 380000,
+   "lower": 370000
+  },
+  {
+   "grade": 27,
+   "monthly": 410000,
+   "lower": 395000
+  },
+  {
+   "grade": 28,
+   "monthly": 440000,
+   "lower": 425000
+  },
+  {
+   "grade": 29,
+   "monthly": 470000,
+   "lower": 455000
+  },
+  {
+   "grade": 30,
+   "monthly": 500000,
+   "lower": 485000
+  },
+  {
+   "grade": 31,
+   "monthly": 530000,
+   "lower": 515000
+  },
+  {
+   "grade": 32,
+   "monthly": 560000,
+   "lower": 545000
+  },
+  {
+   "grade": 33,
+   "monthly": 590000,
+   "lower": 575000
+  },
+  {
+   "grade": 34,
+   "monthly": 620000,
+   "lower": 605000
+  },
+  {
+   "grade": 35,
+   "monthly": 650000,
+   "lower": 635000
+  },
+  {
+   "grade": 36,
+   "monthly": 680000,
+   "lower": 665000
+  },
+  {
+   "grade": 37,
+   "monthly": 710000,
+   "lower": 695000
+  },
+  {
+   "grade": 38,
+   "monthly": 750000,
+   "lower": 730000
+  },
+  {
+   "grade": 39,
+   "monthly": 790000,
+   "lower": 770000
+  },
+  {
+   "grade": 40,
+   "monthly": 830000,
+   "lower": 810000
+  },
+  {
+   "grade": 41,
+   "monthly": 880000,
+   "lower": 855000
+  },
+  {
+   "grade": 42,
+   "monthly": 930000,
+   "lower": 905000
+  },
+  {
+   "grade": 43,
+   "monthly": 980000,
+   "lower": 955000
+  },
+  {
+   "grade": 44,
+   "monthly": 1030000,
+   "lower": 1005000
+  },
+  {
+   "grade": 45,
+   "monthly": 1090000,
+   "lower": 1055000
+  },
+  {
+   "grade": 46,
+   "monthly": 1150000,
+   "lower": 1115000
+  },
+  {
+   "grade": 47,
+   "monthly": 1210000,
+   "lower": 1175000
+  },
+  {
+   "grade": 48,
+   "monthly": 1270000,
+   "lower": 1235000
+  },
+  {
+   "grade": 49,
+   "monthly": 1330000,
+   "lower": 1295000
+  },
+  {
+   "grade": 50,
+   "monthly": 1390000,
+   "lower": 1355000
+  }
+ ],
+ "pension": [
+  {
+   "grade": 1,
+   "monthly": 88000,
+   "lower": 0
+  },
+  {
+   "grade": 2,
+   "monthly": 98000,
+   "lower": 93000
+  },
+  {
+   "grade": 3,
+   "monthly": 104000,
+   "lower": 101000
+  },
+  {
+   "grade": 4,
+   "monthly": 110000,
+   "lower": 107000
+  },
+  {
+   "grade": 5,
+   "monthly": 118000,
+   "lower": 114000
+  },
+  {
+   "grade": 6,
+   "monthly": 126000,
+   "lower": 122000
+  },
+  {
+   "grade": 7,
+   "monthly": 134000,
+   "lower": 130000
+  },
+  {
+   "grade": 8,
+   "monthly": 142000,
+   "lower": 138000
+  },
+  {
+   "grade": 9,
+   "monthly": 150000,
+   "lower": 146000
+  },
+  {
+   "grade": 10,
+   "monthly": 160000,
+   "lower": 155000
+  },
+  {
+   "grade": 11,
+   "monthly": 170000,
+   "lower": 165000
+  },
+  {
+   "grade": 12,
+   "monthly": 180000,
+   "lower": 175000
+  },
+  {
+   "grade": 13,
+   "monthly": 190000,
+   "lower": 185000
+  },
+  {
+   "grade": 14,
+   "monthly": 200000,
+   "lower": 195000
+  },
+  {
+   "grade": 15,
+   "monthly": 220000,
+   "lower": 210000
+  },
+  {
+   "grade": 16,
+   "monthly": 240000,
+   "lower": 230000
+  },
+  {
+   "grade": 17,
+   "monthly": 260000,
+   "lower": 250000
+  },
+  {
+   "grade": 18,
+   "monthly": 280000,
+   "lower": 270000
+  },
+  {
+   "grade": 19,
+   "monthly": 300000,
+   "lower": 290000
+  },
+  {
+   "grade": 20,
+   "monthly": 320000,
+   "lower": 310000
+  },
+  {
+   "grade": 21,
+   "monthly": 340000,
+   "lower": 330000
+  },
+  {
+   "grade": 22,
+   "monthly": 360000,
+   "lower": 350000
+  },
+  {
+   "grade": 23,
+   "monthly": 380000,
+   "lower": 370000
+  },
+  {
+   "grade": 24,
+   "monthly": 410000,
+   "lower": 395000
+  },
+  {
+   "grade": 25,
+   "monthly": 440000,
+   "lower": 425000
+  },
+  {
+   "grade": 26,
+   "monthly": 470000,
+   "lower": 455000
+  },
+  {
+   "grade": 27,
+   "monthly": 500000,
+   "lower": 485000
+  },
+  {
+   "grade": 28,
+   "monthly": 530000,
+   "lower": 515000
+  },
+  {
+   "grade": 29,
+   "monthly": 560000,
+   "lower": 545000
+  },
+  {
+   "grade": 30,
+   "monthly": 590000,
+   "lower": 575000
+  },
+  {
+   "grade": 31,
+   "monthly": 620000,
+   "lower": 605000
+  },
+  {
+   "grade": 32,
+   "monthly": 650000,
+   "lower": 635000
+  }
+ ]
+}

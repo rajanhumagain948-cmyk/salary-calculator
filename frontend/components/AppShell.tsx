@@ -13,8 +13,8 @@ const adminNav = [
   { href: "/employees", label: "従業員", icon: "◉", enabled: true },
   { href: "/attendance", label: "勤怠管理", icon: "◷", enabled: true },
   { href: "/shift-table", label: "シフト管理", icon: "▦", enabled: true },
-  { href: "/payroll", label: "給与計算", icon: "¥", enabled: false },
-  { href: "/leave", label: "有給管理", icon: "◇", enabled: false },
+  { href: "/payroll", label: "給与計算", icon: "¥", enabled: true },
+  { href: "/leave", label: "有給管理", icon: "◇", enabled: true },
   { href: "/ai", label: "AIアシスタント", icon: "✦", enabled: false },
   { href: "/settings", label: "設定", icon: "⚙", enabled: true },
 ];
@@ -23,8 +23,8 @@ const employeeNav = [
   { href: "/my", label: "マイページ", icon: "⌂", enabled: true },
   { href: "/my-attendance", label: "自分の勤怠", icon: "◷", enabled: true },
   { href: "/shifts", label: "自分のシフト", icon: "▦", enabled: true },
-  { href: "/payslips", label: "給与明細", icon: "¥", enabled: false },
-  { href: "/my-leave", label: "有給休暇", icon: "◇", enabled: false },
+  { href: "/payslips", label: "給与明細", icon: "¥", enabled: true },
+  { href: "/my-leave", label: "有給休暇", icon: "◇", enabled: true },
   { href: "/ai", label: "AIアシスタント", icon: "✦", enabled: false },
 ];
 

@@ -1,0 +1,28 @@
+# docker compose up --build で、デモデータ入りの環境が起動します。
+#   画面: http://localhost:3000   （admin / demo1234）
+#   API : http://localhost:8000/docs
+services:
+  api:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      PAYROLL_DB: /app/data/payroll.sqlite3
+      SESSION_SECRET: ${SESSION_SECRET:-change-me-in-production}
+      CORS_ORIGINS: http://localhost:3000,http://127.0.0.1:3000
+      SEED_DEMO: "1"
+    volumes:
+      - payroll-data:/app/data
+
+  web:
+    build:
+      context: ./frontend
+      args:
+        NEXT_PUBLIC_API_BASE: http://localhost:8000
+    ports:
+      - "3000:3000"
+    depends_on:
+      - api
+
+volumes:
+  payroll-data:
